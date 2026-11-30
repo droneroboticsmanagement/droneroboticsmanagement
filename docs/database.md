@@ -148,6 +148,13 @@ ajustan en la misma transacción; los eventos de auditoría se conservan. Por se
 operación se rechaza si algún activo aún no ha regresado. Los adjuntos se eliminan del
 almacenamiento después de confirmar el borrado en la base de datos.
 
+El rol `viewer` (`Solo lectura`) concede únicamente permisos de consulta de activos,
+operaciones, mantenimiento, inventario y reportes. La pantalla principal ofrece a los
+administradores con `users.manage` un acceso para invitar personas; la invitación propone
+este rol por defecto y los administradores pueden asignar o cambiar posteriormente el
+rol desde la gestión de usuarios. El rol se configura con
+`20261130130000_viewer_role.sql`.
+
 `pilots` es el catálogo de personal de vuelo sin usuario de autenticación. Guarda nombre,
 teléfono, licencia, observaciones y estado activo. `operation_assets.pilot_id` identifica
 al piloto asignado a cada dron en esa operación; no crea una relación permanente con el

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AlertTriangle, Check, MailPlus, Pencil, RefreshCw, Shield, ShieldCheck, UserRound, Users, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { supabase } from '../../lib/supabase'
@@ -26,7 +26,7 @@ function getUserManagementError(message: string) {
   return message
 }
 
-export function UsersPage({ userId }: { userId: string }) {
+export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inviteRequestId?: number }) {
   const reduceMotion = useReducedMotion()
   const [orgId, setOrgId] = useState('')
   const [canManage, setCanManage] = useState(false)
@@ -43,6 +43,7 @@ export function UsersPage({ userId }: { userId: string }) {
   const [profileDraft, setProfileDraft] = useState({ name: '', phone: '' })
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+  const handledInviteRequest = useRef(0)
 
   const loadData = useCallback(async () => {
     if (!supabase) {
@@ -139,6 +140,19 @@ export function UsersPage({ userId }: { userId: string }) {
   }, [loadData])
 
   useEffect(() => {
+    if (inviteRequestId <= handledInviteRequest.current || loading) return
+    handledInviteRequest.current = inviteRequestId
+    if (!canManage) return
+    const viewerRole = roles.find((role) => role.code === 'viewer')
+    if (!viewerRole) {
+      setError('No se encontró el rol Solo lectura. Aplica la migración 20261130130000_viewer_role.sql en Supabase y vuelve a cargar.')
+      return
+    }
+    setInvite({ ...emptyInvite, roleId: viewerRole.id })
+    setInviteOpen(true)
+  }, [canManage, inviteRequestId, loading, roles])
+
+  useEffect(() => {
     if (!supabase || !orgId || !canManage) return
     const client = supabase
     const channel = client.channel(`users-${orgId}`)
@@ -163,6 +177,12 @@ export function UsersPage({ userId }: { userId: string }) {
         .includes(query),
     )
   }, [filter, members, roleNames])
+
+  function openInviteForm() {
+    const viewerRole = roles.find((role) => role.code === 'viewer')
+    setInvite({ ...emptyInvite, roleId: viewerRole?.id ?? '' })
+    setInviteOpen(true)
+  }
 
   async function submitInvite(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -281,7 +301,7 @@ export function UsersPage({ userId }: { userId: string }) {
             <div className="users-summary"><strong>{loading ? '…' : members.length}</strong><span>cuentas de la organización</span></div>
             <div className="users-toolbar-actions">
               <button className="assets-refresh" type="button" aria-label="Actualizar usuarios" onClick={() => { setLoading(true); void loadData() }} disabled={loading}><RefreshCw size={16} /></button>
-              {canManage && <button className="primary-button" type="button" onClick={() => { setInvite(emptyInvite); setInviteOpen(true) }}><MailPlus size={16} /> Invitar usuario</button>}
+              {canManage && <button className="primary-button" type="button" onClick={openInviteForm}><MailPlus size={16} /> Invitar usuario</button>}
             </div>
           </div>
 

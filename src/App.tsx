@@ -26,6 +26,7 @@ import {
   Settings2,
   ShieldCheck,
   Sun,
+  UserPlus,
   Wrench,
   X,
 } from 'lucide-react'
@@ -324,6 +325,8 @@ function Workspace({ session }: { session: Session }) {
   const [savingProfile, setSavingProfile] = useState(false)
   const [helpOpen, setHelpOpen] = useState(false)
   const [refreshToken, setRefreshToken] = useState(0)
+  const [canManageUsers, setCanManageUsers] = useState(false)
+  const [inviteRequestId, setInviteRequestId] = useState(0)
   const reduceMotion = useReducedMotion()
   const userEmail = session.user.email ?? 'Usuario'
   const profileDisplayName = profileName.trim() || userEmail.split('@')[0] || 'Usuario'
@@ -347,6 +350,16 @@ function Workspace({ session }: { session: Session }) {
       }
       if (!membership) return
       setProfileOrgId(membership.org_id)
+      const { data: canManage, error: permissionError } = await supabase.rpc('has_org_permission', {
+        target_org: membership.org_id,
+        permission: 'users.manage',
+      })
+      if (!active) return
+      if (permissionError) {
+        setStatsError(permissionError.message)
+      } else {
+        setCanManageUsers(canManage === true)
+      }
       const { data, error } = await supabase
         .from('user_profiles')
         .select('display_name, phone')
@@ -621,7 +634,12 @@ function Workspace({ session }: { session: Session }) {
               recentOperations={recentOperations}
               statusNames={statusNames}
               reducedMotion={Boolean(reduceMotion)}
+              canManageUsers={canManageUsers}
               onNavigate={setPage}
+              onRegisterPerson={() => {
+                setInviteRequestId((current) => current + 1)
+                setPage('Configuración')
+              }}
             />
           ) : page === 'Activos' ? (
             <AssetsPage userId={session.user.id} />
@@ -640,7 +658,7 @@ function Workspace({ session }: { session: Session }) {
           ) : page === 'Auditoría' ? (
             <AuditPage userId={session.user.id} />
           ) : page === 'Configuración' ? (
-            <UsersPage userId={session.user.id} />
+            <UsersPage userId={session.user.id} inviteRequestId={inviteRequestId} />
           ) : (
             <ModulePlaceholder page={page} onBack={() => setPage('Resumen')} />
           )}
@@ -782,7 +800,9 @@ function Dashboard({
   recentOperations,
   statusNames,
   reducedMotion,
+  canManageUsers,
   onNavigate,
+  onRegisterPerson,
 }: {
   stats: DashboardStats
   loading: boolean
@@ -794,7 +814,9 @@ function Dashboard({
   recentOperations: RecentOperation[]
   statusNames: Record<string, string>
   reducedMotion: boolean
+  canManageUsers: boolean
   onNavigate: (page: string) => void
+  onRegisterPerson: () => void
 }) {
   const cards = [
     { title: 'Activos registrados', value: stats.assets, label: 'En el inventario central', icon: Boxes, color: 'blue', target: 'Activos' },
@@ -892,6 +914,7 @@ function Dashboard({
             <button onClick={() => onNavigate('Operaciones')}><span className="quick-icon quick-blue"><ArrowUpRight size={17} /></span><span><strong>Nueva salida</strong><small>Registrar operación</small></span><ChevronDown className="quick-chevron" size={15} /></button>
             <button onClick={() => onNavigate('Activos')}><span className="quick-icon quick-teal"><BatteryCharging size={17} /></span><span><strong>Registrar activo</strong><small>Agregar al inventario</small></span><ChevronDown className="quick-chevron" size={15} /></button>
             <button onClick={() => onNavigate('Mantenimiento')}><span className="quick-icon quick-orange"><Wrench size={17} /></span><span><strong>Nuevo mantenimiento</strong><small>Crear intervención</small></span><ChevronDown className="quick-chevron" size={15} /></button>
+            {canManageUsers && <button onClick={onRegisterPerson}><span className="quick-icon quick-blue"><UserPlus size={17} /></span><span><strong>Registrar persona</strong><small>Invitar y asignar acceso</small></span><ChevronDown className="quick-chevron" size={15} /></button>}
           </div>
         </article>
       </section>
