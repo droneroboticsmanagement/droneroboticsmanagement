@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Check, MailPlus, Pencil, RefreshCw, Shield, ShieldCheck, UserRound, Users, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { supabase } from '../../lib/supabase'
@@ -43,9 +43,8 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
   const [profileDraft, setProfileDraft] = useState({ name: '', phone: '' })
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const handledInviteRequest = useRef(0)
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (openInviteAfterLoad = false) => {
     if (!supabase) {
       setError('No se pudo conectar con Supabase.')
       setLoading(false)
@@ -92,6 +91,16 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
       return
     }
 
+    if (openInviteAfterLoad) {
+      const viewerRole = (rolesResult.data ?? []).find((role) => role.code === 'viewer')
+      if (viewerRole) {
+        setInvite({ ...emptyInvite, roleId: viewerRole.id })
+        setInviteOpen(true)
+      } else {
+        setError('No se encontró el rol Solo lectura. Aplica la migración 20261130130000_viewer_role.sql en Supabase y vuelve a cargar.')
+      }
+    }
+
     const [membersResult, profilesResult, contactsResult, permissionLinksResult, permissionsResult] = await Promise.all([
       supabase.from('memberships').select('id, user_id, role_id, active, created_at').eq('org_id', membership.org_id).order('created_at'),
       supabase.from('user_profiles').select('user_id, display_name, phone').eq('org_id', membership.org_id),
@@ -135,22 +144,9 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
   }, [userId])
 
   useEffect(() => {
-    const timer = window.setTimeout(() => void loadData(), 0)
+    const timer = window.setTimeout(() => void loadData(inviteRequestId > 0), 0)
     return () => window.clearTimeout(timer)
-  }, [loadData])
-
-  useEffect(() => {
-    if (inviteRequestId <= handledInviteRequest.current || loading) return
-    handledInviteRequest.current = inviteRequestId
-    if (!canManage) return
-    const viewerRole = roles.find((role) => role.code === 'viewer')
-    if (!viewerRole) {
-      setError('No se encontró el rol Solo lectura. Aplica la migración 20261130130000_viewer_role.sql en Supabase y vuelve a cargar.')
-      return
-    }
-    setInvite({ ...emptyInvite, roleId: viewerRole.id })
-    setInviteOpen(true)
-  }, [canManage, inviteRequestId, loading, roles])
+  }, [inviteRequestId, loadData])
 
   useEffect(() => {
     if (!supabase || !orgId || !canManage) return
