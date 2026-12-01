@@ -76,6 +76,12 @@ Deno.serve(async (request) => {
   if (roleError) return respond(500, { error: roleError.message })
   if (!role) return respond(400, { error: 'Selected role does not belong to this organization' })
 
+  const inviteRedirectUrl = new URL(
+    '/skylogicmanagement/',
+    Deno.env.get('APP_ORIGIN') ?? 'https://skylogicmanagement.github.io',
+  )
+  inviteRedirectUrl.searchParams.set('flow', 'invite')
+
   let userId: string | null = null
   for (let page = 1; ; page += 1) {
     const { data, error } = await adminClient.auth.admin.listUsers({ page, perPage: 1000 })
@@ -92,6 +98,7 @@ Deno.serve(async (request) => {
   if (!userId) {
     const { data, error } = await adminClient.auth.admin.inviteUserByEmail(email, {
       data: { display_name: displayName },
+      redirectTo: inviteRedirectUrl.toString(),
     })
     if (error) return respond(400, { error: error.message })
     userId = data.user?.id ?? null

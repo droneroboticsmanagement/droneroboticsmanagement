@@ -103,11 +103,16 @@ La función usa las variables administradas `SUPABASE_URL`, `SUPABASE_ANON_KEY` 
 `SUPABASE_SERVICE_ROLE_KEY` del entorno Supabase. Nunca copies la clave `service_role` a
 la aplicación, GitHub Pages o el repositorio. La cuenta invitada recibirá el correo de
 Supabase Auth; configura SMTP de producción si no quieres depender del servicio de correo
-limitado de prueba. En Authentication > URL Configuration, configura como Site URL
-`https://skylogicmanagement.github.io/skylogicmanagement/` y agrega esa URL a la lista
-de redirecciones permitidas. Los usuarios existentes también pueden agregarse a la
-organización desde la misma pantalla. Cada miembro deberá completar su nombre visible
-antes de ser seleccionado como responsable en una salida o devolución.
+limitado de prueba. En Authentication > URL Configuration, configura como **Site URL**
+`https://skylogicmanagement.github.io/skylogicmanagement/` y agrega
+`https://skylogicmanagement.github.io/skylogicmanagement/**` a **Redirect URLs**. Puedes
+conservar las direcciones localhost en Redirect URLs para desarrollo, pero no como Site
+URL. La invitación abre la app para que la persona cree su contraseña; desde el inicio
+de sesión también puede solicitar por correo un enlace para crear o recuperar la
+contraseña. Los enlaces vencidos o ya usados no se pueden reutilizar. Los usuarios
+existentes también pueden agregarse a la organización desde la misma pantalla. Cada
+miembro deberá completar su nombre visible antes de ser seleccionado como responsable en
+una salida o devolución.
 
 La creación de perfiles operativos no crea cuentas de autenticación ni otorga permisos:
 las cuentas se invitan desde Supabase Auth y el rol se asigna en `memberships`.

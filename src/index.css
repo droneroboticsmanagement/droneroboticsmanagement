@@ -2862,6 +2862,39 @@ button {
   line-height: 1.5;
 }
 
+.auth-notice {
+  margin: -5px 0 14px;
+  color: #8edbc4;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.auth-link-button {
+  justify-self: center;
+  margin-top: 15px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #78b9ff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.auth-link-button:hover:not(:disabled) {
+  color: #b7dcff;
+  text-decoration: underline;
+}
+
+.auth-link-button:focus-visible {
+  outline: 2px solid #318bf0;
+  outline-offset: 3px;
+}
+
+.auth-link-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .full-button {
   width: 100%;
   margin-top: 4px;

@@ -89,7 +89,36 @@ type RecentOperation = {
   created_at: string
 }
 
+type PasswordFlow = 'invite' | 'recovery'
+
 const droneColors = ['#2784f5', '#20c8bd', '#aa84ff', '#f0a54b', '#e86d98']
+
+function getPasswordFlowFromUrl(): PasswordFlow | null {
+  const flow = new URLSearchParams(window.location.search).get('flow')
+  return flow === 'invite' || flow === 'recovery' ? flow : null
+}
+
+function getAuthErrorFromUrl() {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+  const errorCode = params.get('error_code')
+  if (errorCode === 'otp_expired') {
+    return 'El enlace venció o ya fue usado. Usa “Crear o recuperar contraseña” para recibir uno nuevo.'
+  }
+  return params.get('error_description') ?? ''
+}
+
+function getPasswordRedirectUrl(flow: PasswordFlow) {
+  const url = new URL(import.meta.env.BASE_URL, window.location.origin)
+  url.searchParams.set('flow', flow)
+  return url.toString()
+}
+
+function clearPasswordFlowFromUrl() {
+  const url = new URL(window.location.href)
+  url.searchParams.delete('flow')
+  url.hash = ''
+  window.history.replaceState(window.history.state, '', url)
+}
 
 function getBogotaDateKey(date: Date) {
   const parts = new Intl.DateTimeFormat('en-US', {
@@ -121,10 +150,13 @@ function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [authLoading, setAuthLoading] = useState(Boolean(supabase))
   const [showInitialPageAnimation] = useState(() => window.sessionStorage.getItem('sky-logic-initial-page-animation') !== 'shown')
-  const [authError, setAuthError] = useState('')
+  const [authError, setAuthError] = useState(getAuthErrorFromUrl)
+  const [authNotice, setAuthNotice] = useState('')
+  const [passwordFlow, setPasswordFlow] = useState<PasswordFlow | null>(getPasswordFlowFromUrl)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [signingIn, setSigningIn] = useState(false)
+  const [sendingRecovery, setSendingRecovery] = useState(false)
   const [authTransition, setAuthTransition] = useState<'login' | 'logout' | null>(null)
   const transitionTimeout = useRef<number | null>(null)
 
@@ -151,6 +183,7 @@ function App() {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession)
+      if (event === 'PASSWORD_RECOVERY') setPasswordFlow('recovery')
       if (event === 'SIGNED_OUT') showAuthTransition('logout')
     })
     return () => {
@@ -164,6 +197,9 @@ function App() {
     if (!supabase) return
     setSigningIn(true)
     setAuthError('')
+    setAuthNotice('')
+    setPasswordFlow(null)
+    clearPasswordFlowFromUrl()
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) {
       setAuthError(error.message)
@@ -174,8 +210,40 @@ function App() {
     setSigningIn(false)
   }
 
+  async function handlePasswordRecovery() {
+    if (!supabase) return
+    if (!email.trim()) {
+      setAuthError('Escribe tu correo para enviarte el enlace de creación o recuperación de contraseña.')
+      return
+    }
+
+    setSendingRecovery(true)
+    setAuthError('')
+    setAuthNotice('')
+    clearPasswordFlowFromUrl()
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: getPasswordRedirectUrl('recovery'),
+    })
+    if (error) {
+      setAuthError(error.message)
+    } else {
+      setAuthNotice('Si el correo corresponde a una cuenta autorizada, recibirás un enlace para crear o cambiar tu contraseña.')
+    }
+    setSendingRecovery(false)
+  }
+
+  function finishPasswordFlow() {
+    clearPasswordFlowFromUrl()
+    setPasswordFlow(null)
+    setAuthError('')
+  }
+
   if (!supabase) return <SetupScreen error={supabaseConfigError} />
   if (authLoading) return <LoadingScreen showDrone={showInitialPageAnimation} />
+  const canSetPassword = passwordFlow === 'recovery' || Boolean(session?.user.invited_at)
+  if (session && passwordFlow && !authError && canSetPassword) {
+    return <PasswordSetupScreen flow={passwordFlow} onComplete={finishPasswordFlow} />
+  }
   if (authTransition) return <AuthTransitionScreen transition={authTransition} />
   if (signingIn && session) return <LoadingScreen showDrone={false} />
   if (!session) {
@@ -184,10 +252,13 @@ function App() {
         email={email}
         password={password}
         error={authError}
+        notice={authNotice}
         signingIn={signingIn}
+        sendingRecovery={sendingRecovery}
         onEmailChange={setEmail}
         onPasswordChange={setPassword}
         onSubmit={handleSignIn}
+        onPasswordRecovery={handlePasswordRecovery}
       />
     )
   }
@@ -252,20 +323,26 @@ type SignInScreenProps = {
   email: string
   password: string
   error: string
+  notice: string
   signingIn: boolean
+  sendingRecovery: boolean
   onEmailChange: (value: string) => void
   onPasswordChange: (value: string) => void
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void
+  onPasswordRecovery: () => void
 }
 
 function SignInScreen({
   email,
   password,
   error,
+  notice,
   signingIn,
+  sendingRecovery,
   onEmailChange,
   onPasswordChange,
   onSubmit,
+  onPasswordRecovery,
 }: SignInScreenProps) {
   return (
     <motion.main className="auth-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.55 }}>
@@ -290,12 +367,86 @@ function SignInScreen({
             <label htmlFor="password">Contraseña</label>
             <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => onPasswordChange(event.target.value)} />
             {error && <p className="form-error" role="alert">{error}</p>}
+            {notice && <p className="auth-notice" role="status">{notice}</p>}
             <button className="primary-button full-button" type="submit" disabled={signingIn}>
               {signingIn ? 'Validando acceso…' : 'Entrar a Sky Logic'}
               <ArrowUpRight size={17} />
             </button>
+            <button className="auth-link-button" type="button" onClick={onPasswordRecovery} disabled={sendingRecovery}>
+              {sendingRecovery ? 'Enviando enlace…' : 'Crear o recuperar contraseña'}
+            </button>
           </form>
           <div className="auth-private"><ShieldCheck size={16} /> Acceso privado · Registro público deshabilitado</div>
+        </div>
+      </div>
+    </motion.main>
+  )
+}
+
+function PasswordSetupScreen({
+  flow,
+  onComplete,
+}: {
+  flow: PasswordFlow
+  onComplete: () => void
+}) {
+  const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+
+  async function submitPassword(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!supabase) return
+    if (password.length < 8) {
+      setError('La contraseña debe tener al menos 8 caracteres.')
+      return
+    }
+    if (password !== confirmPassword) {
+      setError('Las contraseñas no coinciden.')
+      return
+    }
+
+    setSaving(true)
+    setError('')
+    const { error: updateError } = await supabase.auth.updateUser({ password })
+    if (updateError) {
+      setError(updateError.message)
+      setSaving(false)
+      return
+    }
+    onComplete()
+  }
+
+  return (
+    <motion.main className="auth-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
+      <div className="auth-visual">
+        <img src={`${import.meta.env.BASE_URL}brand/logo.jpg`} alt="Logo de Sky Logic" />
+        <div className="auth-visual-orbit" />
+        <div className="auth-visual-copy">
+          <span className="eyebrow">ACCESO SEGURO</span>
+          <h1>Tu cuenta,<br />bajo tu control.</h1>
+          <p>Configura una contraseña personal para ingresar a Sky Logic de forma segura.</p>
+        </div>
+        <span className="auth-visual-footer">SKY LOGIC · GESTIÓN DE ACTIVOS</span>
+      </div>
+      <div className="auth-form-wrap">
+        <div className="auth-form-box">
+          <span className="eyebrow">{flow === 'invite' ? 'INVITACIÓN A SKY LOGIC' : 'RECUPERACIÓN DE ACCESO'}</span>
+          <h2>{flow === 'invite' ? 'Crea tu contraseña' : 'Establece una contraseña'}</h2>
+          <p className="muted">Usa al menos 8 caracteres. La necesitarás para iniciar sesión después.</p>
+          <form onSubmit={submitPassword}>
+            <label htmlFor="new-password">Nueva contraseña</label>
+            <input id="new-password" type="password" autoComplete="new-password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} />
+            <label htmlFor="confirm-password">Confirma la contraseña</label>
+            <input id="confirm-password" type="password" autoComplete="new-password" minLength={8} required value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} />
+            {error && <p className="form-error" role="alert">{error}</p>}
+            <button className="primary-button full-button" type="submit" disabled={saving}>
+              {saving ? 'Guardando contraseña…' : 'Guardar contraseña'}
+              <ArrowUpRight size={17} />
+            </button>
+          </form>
+          <div className="auth-private"><ShieldCheck size={16} /> La contraseña se guarda de forma segura en Supabase</div>
         </div>
       </div>
     </motion.main>
