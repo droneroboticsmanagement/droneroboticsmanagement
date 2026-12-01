@@ -93,6 +93,12 @@ npx supabase secrets set APP_ORIGIN=https://skylogicmanagement.github.io
 npx supabase functions deploy invite-organization-user
 ```
 
+GitHub Pages no despliega funciones de Supabase. Si cambias el código de la función o
+aparece “Failed to send a request to the Edge Function”, vuelve a ejecutar el comando de
+despliegue desde la raíz del proyecto. Verifica que `APP_ORIGIN` coincida exactamente
+con `https://skylogicmanagement.github.io` (sin la ruta `/skylogicmanagement/`) y que la
+función aparezca activa en Supabase > Edge Functions.
+
 La función usa las variables administradas `SUPABASE_URL`, `SUPABASE_ANON_KEY` y
 `SUPABASE_SERVICE_ROLE_KEY` del entorno Supabase. Nunca copies la clave `service_role` a
 la aplicación, GitHub Pages o el repositorio. La cuenta invitada recibirá el correo de

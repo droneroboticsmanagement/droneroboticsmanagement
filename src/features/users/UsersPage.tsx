@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Check, MailPlus, Pencil, RefreshCw, Shield, ShieldCheck, UserRound, Users, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { FunctionsFetchError } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
 import './users.css'
 
@@ -196,7 +197,9 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
       },
     })
     if (inviteError) {
-      setError(getUserManagementError(inviteError.message))
+      setError(inviteError instanceof FunctionsFetchError
+        ? 'No se pudo conectar con la función de invitación. Verifica que invite-organization-user esté desplegada y vuelve a publicarla con «npx supabase functions deploy invite-organization-user». Confirma también que APP_ORIGIN sea https://skylogicmanagement.github.io.'
+        : getUserManagementError(inviteError.message))
     } else if (data?.error) {
       setError(getUserManagementError(String(data.error)))
     } else {
