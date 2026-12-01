@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, Check, MailPlus, Pencil, RefreshCw, Shield, ShieldCheck, UserRound, Users, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { FunctionsFetchError } from '@supabase/supabase-js'
+import { FunctionsFetchError, FunctionsHttpError } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
 import './users.css'
 
@@ -197,9 +197,25 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
       },
     })
     if (inviteError) {
-      setError(inviteError instanceof FunctionsFetchError
-        ? 'No se pudo conectar con la función de invitación. Verifica que invite-organization-user esté desplegada y vuelve a publicarla con «npx supabase functions deploy invite-organization-user». Confirma también que APP_ORIGIN sea https://skylogicmanagement.github.io.'
-        : getUserManagementError(inviteError.message))
+      if (inviteError instanceof FunctionsFetchError) {
+        setError('No se pudo conectar con la función de invitación. Verifica que invite-organization-user esté desplegada y que APP_ORIGIN sea https://skylogicmanagement.github.io.')
+      } else if (inviteError instanceof FunctionsHttpError) {
+        const responseBody = await inviteError.context.text()
+        let functionMessage = responseBody || `${inviteError.message} (HTTP ${inviteError.context.status})`
+        if (responseBody) {
+          try {
+            const payload: unknown = JSON.parse(responseBody)
+            if (typeof payload === 'object' && payload !== null && 'error' in payload && typeof payload.error === 'string') {
+              functionMessage = payload.error
+            }
+          } catch (parseError) {
+            if (!(parseError instanceof SyntaxError)) throw parseError
+          }
+        }
+        setError(getUserManagementError(functionMessage))
+      } else {
+        setError(inviteError.message)
+      }
     } else if (data?.error) {
       setError(getUserManagementError(String(data.error)))
     } else {
