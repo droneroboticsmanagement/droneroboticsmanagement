@@ -67,7 +67,7 @@ Deno.serve(async (request) => {
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
-  const { data: role, error: roleError } = await adminClient
+  const { data: role, error: roleError } = await callerClient
     .from('roles')
     .select('id')
     .eq('id', roleId)
