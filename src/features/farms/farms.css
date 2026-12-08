@@ -66,10 +66,10 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(39, 132, 245, 0.2);
+  border: 1px solid rgba(39, 182, 91, 0.2);
   border-radius: 10px;
-  background: rgba(39, 132, 245, 0.08);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.08);
+  color: #55d58a;
 }
 
 .farm-status {
@@ -83,9 +83,9 @@
   font-size: 8px;
 }
 
-.farm-status i { width: 6px; height: 6px; border-radius: 50%; background: #8994a4; }
-.farm-status-active { border-color: rgba(35, 198, 161, 0.2); color: #55d5b5; }
-.farm-status-active i { background: #35c49d; }
+.farm-status i { width: 6px; height: 6px; border-radius: 50%; background: #929e93; }
+.farm-status-active { border-color: rgba(42, 180, 92, 0.2); color: #41cb7b; }
+.farm-status-active i { background: #27ae62; }
 
 .farm-card h2 { margin: 0; color: var(--text); font-size: 14px; }
 .farm-location { margin: -5px 0 0; color: var(--muted); font-size: 9px; }
@@ -129,9 +129,9 @@
   font-size: 8px;
 }
 
-.farm-edit-button { flex: 1; color: #63aaff; }
+.farm-edit-button { flex: 1; color: #55d58a; }
 .farm-deactivate-button { border-color: rgba(230, 93, 93, 0.2); color: #f08e8e; }
-.farm-reactivate-button { border-color: rgba(35, 198, 161, 0.2); color: #55d5b5; }
+.farm-reactivate-button { border-color: rgba(42, 180, 92, 0.2); color: #41cb7b; }
 
 .farms-empty {
   display: grid;

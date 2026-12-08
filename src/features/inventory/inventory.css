@@ -56,8 +56,8 @@
 }
 
 .inventory-search:focus-within {
-  border-color: #318bf0;
-  box-shadow: 0 0 0 3px rgba(49, 139, 240, 0.11);
+  border-color: #218b4c;
+  box-shadow: 0 0 0 3px rgba(38, 155, 75, 0.11);
 }
 
 .inventory-search input {
@@ -120,14 +120,14 @@
 }
 
 .inventory-stat-blue {
-  background: rgba(39, 132, 245, 0.12);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.12);
+  color: #55d58a;
 }
 
 .inventory-stat-green,
 .inventory-movement-icon.is-incoming {
-  background: rgba(35, 198, 161, 0.1);
-  color: #55d5b5;
+  background: rgba(42, 180, 92, 0.1);
+  color: #41cb7b;
 }
 
 .inventory-stat-amber {
@@ -202,8 +202,8 @@
 }
 
 .inventory-item-icon {
-  background: rgba(39, 132, 245, 0.1);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.1);
+  color: #55d58a;
 }
 
 .inventory-item-identity > div {
@@ -265,7 +265,7 @@
 }
 
 .inventory-item-move:hover {
-  border-color: #318bf0;
+  border-color: #218b4c;
 }
 
 .inventory-item-actions {
@@ -300,7 +300,7 @@
 }
 
 .inventory-minimum-editor input:focus {
-  border-color: #318bf0;
+  border-color: #218b4c;
 }
 
 .inventory-minimum-editor .secondary-button {
@@ -395,8 +395,8 @@
 }
 
 .inventory-movement-icon.is-transfer {
-  background: rgba(39, 132, 245, 0.1);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.1);
+  color: #55d58a;
 }
 
 .inventory-movement-icon.is-outgoing {
@@ -435,7 +435,7 @@
 }
 
 .quantity-positive {
-  color: #55d5b5;
+  color: #41cb7b;
 }
 
 .quantity-negative {
@@ -443,7 +443,7 @@
 }
 
 .quantity-neutral {
-  color: #63aaff;
+  color: #55d58a;
 }
 
 .inventory-movement-meta {
@@ -538,8 +538,8 @@
 .inventory-form input:focus,
 .inventory-form select:focus,
 .inventory-form textarea:focus {
-  border-color: #318bf0;
-  box-shadow: 0 0 0 3px rgba(49, 139, 240, 0.11);
+  border-color: #218b4c;
+  box-shadow: 0 0 0 3px rgba(38, 155, 75, 0.11);
 }
 
 .inventory-form-wide {
@@ -558,7 +558,7 @@
 }
 
 .inventory-checkbox input {
-  accent-color: #318bf0;
+  accent-color: #218b4c;
 }
 
 .inventory-modal-footer {

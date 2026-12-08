@@ -58,8 +58,8 @@
 .operation-form select:focus,
 .operation-form textarea:focus,
 .profile-setup-card input:focus {
-  border-color: #318bf0;
-  box-shadow: 0 0 0 3px rgba(49, 139, 240, 0.11);
+  border-color: #218b4c;
+  box-shadow: 0 0 0 3px rgba(38, 155, 75, 0.11);
 }
 
 .operations-list {
@@ -89,7 +89,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface-raised);
-  color: #63aaff;
+  color: #55d58a;
   cursor: pointer;
   font: inherit;
   font-size: 8px;
@@ -142,8 +142,8 @@
   display: inline-flex;
   padding: 4px 7px;
   border-radius: 5px;
-  background: rgba(52, 151, 246, 0.1);
-  color: #70b6ff;
+  background: rgba(41, 160, 86, 0.1);
+  color: #63db92;
   font-size: 8px;
   font-weight: 650;
   text-transform: uppercase;
@@ -151,8 +151,8 @@
 }
 
 .operation-status.status-completed {
-  background: rgba(35, 198, 161, 0.1);
-  color: #55d5b5;
+  background: rgba(42, 180, 92, 0.1);
+  color: #41cb7b;
 }
 
 .operation-status.status-cancelled {
@@ -171,7 +171,7 @@
 
 .operation-date svg {
   grid-row: span 2;
-  color: #62aaff;
+  color: #4bc982;
 }
 
 .operation-date strong {
@@ -249,9 +249,9 @@
 }
 
 .drone-mark {
-  border-color: rgba(39, 132, 245, 0.2);
-  background: rgba(39, 132, 245, 0.1);
-  color: #66aeff;
+  border-color: rgba(39, 182, 91, 0.2);
+  background: rgba(39, 182, 91, 0.1);
+  color: #5bd58b;
 }
 
 .operation-asset-name > span:last-child {
@@ -282,10 +282,10 @@
   align-items: center;
   gap: 4px;
   padding: 5px 7px;
-  border: 1px solid rgba(75, 156, 245, 0.18);
+  border: 1px solid rgba(50, 165, 83, 0.18);
   border-radius: 6px;
-  background: rgba(39, 132, 245, 0.08);
-  color: #70b6ff;
+  background: rgba(39, 182, 91, 0.08);
+  color: #63db92;
   cursor: pointer;
   font-size: 8px;
   font-weight: 600;
@@ -294,8 +294,8 @@
 .return-chip {
   padding: 5px 7px;
   border-radius: 6px;
-  background: rgba(35, 198, 161, 0.08);
-  color: #55d5b5;
+  background: rgba(42, 180, 92, 0.08);
+  color: #41cb7b;
 }
 
 .return-damaged,
@@ -353,14 +353,14 @@
   border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--surface-raised);
-  color: #66aeff;
+  color: #5bd58b;
 }
 
 .loading-spinner {
   width: 24px;
   height: 24px;
-  border: 2px solid rgba(89, 166, 255, 0.22);
-  border-top-color: #59a6ff;
+  border: 2px solid rgba(48, 177, 89, 0.22);
+  border-top-color: #4dce83;
   border-radius: 50%;
   animation: asset-spin 800ms linear infinite;
 }
@@ -520,15 +520,15 @@
 }
 
 .asset-checkbox-selected {
-  border-color: rgba(49, 139, 240, 0.45);
-  background: rgba(39, 132, 245, 0.08);
+  border-color: rgba(38, 155, 75, 0.45);
+  background: rgba(39, 182, 91, 0.08);
 }
 
 .asset-checkbox input {
   width: 14px;
   min-height: 14px;
   margin: 0;
-  accent-color: #318bf0;
+  accent-color: #218b4c;
 }
 
 .asset-checkbox-copy {

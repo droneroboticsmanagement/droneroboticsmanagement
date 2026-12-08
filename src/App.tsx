@@ -91,11 +91,18 @@ type RecentOperation = {
 
 type PasswordFlow = 'invite' | 'recovery'
 
-const droneColors = ['#2784f5', '#20c8bd', '#aa84ff', '#f0a54b', '#e86d98']
+const droneColors = ['#28b96b', '#45c77c', '#6bd58f', '#168f50', '#9cddaf']
 
 function getPasswordFlowFromUrl(): PasswordFlow | null {
-  const flow = new URLSearchParams(window.location.search).get('flow')
-  return flow === 'invite' || flow === 'recovery' ? flow : null
+  const query = new URLSearchParams(window.location.search)
+  const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+  const flow = query.get('flow')
+  if (flow === 'invite' || flow === 'recovery') return flow
+
+  const authType = query.get('type') ?? hash.get('type')
+  if (authType === 'invite') return 'invite'
+  if (authType === 'recovery') return 'recovery'
+  return null
 }
 
 function getAuthErrorFromUrl() {
@@ -116,6 +123,7 @@ function getPasswordRedirectUrl(flow: PasswordFlow) {
 function clearPasswordFlowFromUrl() {
   const url = new URL(window.location.href)
   url.searchParams.delete('flow')
+  url.searchParams.delete('type')
   url.hash = ''
   window.history.replaceState(window.history.state, '', url)
 }

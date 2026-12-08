@@ -53,8 +53,8 @@
 .maintenance-form input:focus,
 .maintenance-form select:focus,
 .maintenance-form textarea:focus {
-  border-color: #318bf0;
-  box-shadow: 0 0 0 3px rgba(49, 139, 240, 0.11);
+  border-color: #218b4c;
+  box-shadow: 0 0 0 3px rgba(38, 155, 75, 0.11);
 }
 
 .maintenance-stats {
@@ -102,8 +102,8 @@
 }
 
 .maintenance-icon-blue {
-  background: rgba(39, 132, 245, 0.12);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.12);
+  color: #55d58a;
 }
 
 .maintenance-icon-amber {
@@ -112,8 +112,8 @@
 }
 
 .maintenance-icon-green {
-  background: rgba(35, 198, 161, 0.1);
-  color: #55d5b5;
+  background: rgba(42, 180, 92, 0.1);
+  color: #41cb7b;
 }
 
 .maintenance-section {
@@ -173,8 +173,8 @@
   height: 34px;
   place-items: center;
   border-radius: 9px;
-  background: rgba(39, 132, 245, 0.12);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.12);
+  color: #55d58a;
 }
 
 .maintenance-alert-overdue .maintenance-alert-icon,
@@ -214,8 +214,8 @@
   flex: 0 0 auto;
   padding: 3px 6px;
   border-radius: 5px;
-  background: rgba(39, 132, 245, 0.1);
-  color: #70b6ff;
+  background: rgba(39, 182, 91, 0.1);
+  color: #63db92;
   font-size: 7px;
   font-weight: 700;
   text-transform: uppercase;
@@ -309,13 +309,13 @@
 }
 
 .record-in_progress {
-  background: rgba(39, 132, 245, 0.1);
-  color: #70b6ff;
+  background: rgba(39, 182, 91, 0.1);
+  color: #63db92;
 }
 
 .record-completed {
-  background: rgba(35, 198, 161, 0.1);
-  color: #55d5b5;
+  background: rgba(42, 180, 92, 0.1);
+  color: #41cb7b;
 }
 
 .record-cancelled {
@@ -375,7 +375,7 @@
 }
 
 .maintenance-empty svg {
-  color: #63aaff;
+  color: #55d58a;
 }
 
 .maintenance-empty strong {
@@ -434,7 +434,7 @@
 }
 
 .plan-interval {
-  color: #70b6ff;
+  color: #63db92;
   font-size: 8px;
   white-space: nowrap;
 }
@@ -598,8 +598,8 @@
 
 .maintenance-part-row input:focus,
 .maintenance-part-row select:focus {
-  border-color: #318bf0;
-  box-shadow: 0 0 0 3px rgba(49, 139, 240, 0.11);
+  border-color: #218b4c;
+  box-shadow: 0 0 0 3px rgba(38, 155, 75, 0.11);
 }
 
 .maintenance-part-remove {

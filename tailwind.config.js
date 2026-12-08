@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         drone: {
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          900: '#0c1f3f',
+          400: '#5bd58b',
+          500: '#28b96b',
+          900: '#14301f',
         },
       },
     },

@@ -93,6 +93,11 @@ existentes también pueden agregarse a la organización desde la misma pantalla.
 miembro deberá completar su nombre visible antes de ser seleccionado como responsable en
 una salida o devolución.
 
+No hay una contraseña predeterminada. Si una invitación creada desde el panel de Supabase
+abre el inicio de sesión en vez del formulario para crear contraseña, usa **Crear o
+recuperar contraseña** en la pantalla de acceso, escribe el mismo correo y sigue el enlace
+que recibas por email.
+
 La creación de perfiles operativos no crea cuentas de autenticación ni otorga permisos:
 las cuentas se invitan desde Supabase Auth y el rol se asigna en `memberships`.
 

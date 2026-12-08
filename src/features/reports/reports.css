@@ -39,8 +39,8 @@
 }
 
 .reports-tabs button.is-selected {
-  background: rgba(39, 132, 245, 0.14);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.14);
+  color: #55d58a;
 }
 
 .reports-toolbar {
@@ -133,8 +133,8 @@
   width: 33px;
   height: 33px;
   border-radius: 9px;
-  background: rgba(39, 132, 245, 0.11);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.11);
+  color: #55d58a;
 }
 
 .reports-stats article > div {

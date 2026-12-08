@@ -57,7 +57,7 @@
   padding: 17px;
   border: 1px dashed var(--border);
   border-radius: 10px;
-  color: #63aaff;
+  color: #55d58a;
   cursor: pointer;
   text-align: center;
   font-size: 10px;
@@ -66,8 +66,8 @@
 
 .documents-upload:hover,
 .documents-upload.is-uploading {
-  border-color: #318bf0;
-  background: rgba(49, 139, 240, 0.06);
+  border-color: #218b4c;
+  background: rgba(38, 155, 75, 0.06);
 }
 
 .documents-upload span {
@@ -114,8 +114,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: rgba(39, 132, 245, 0.1);
-  color: #63aaff;
+  background: rgba(39, 182, 91, 0.1);
+  color: #55d58a;
 }
 
 .documents-row > div {

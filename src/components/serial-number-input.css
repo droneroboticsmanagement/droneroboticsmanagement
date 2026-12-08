@@ -18,7 +18,7 @@
   border: 1px solid var(--border);
   border-radius: 7px;
   background: var(--surface-raised);
-  color: #63aaff;
+  color: #55d58a;
   cursor: pointer;
   font: inherit;
   font-size: 9px;
@@ -71,7 +71,7 @@
   aspect-ratio: 4 / 3;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #050b14;
+  background: #080a08;
 }
 
 .serial-camera-frame video {
@@ -86,9 +86,9 @@
   left: 50%;
   width: min(58%, 240px);
   aspect-ratio: 1;
-  border: 2px solid #45c8ff;
+  border: 2px solid #47ca78;
   border-radius: 14px;
-  box-shadow: 0 0 0 100vmax rgba(2, 8, 17, 0.12), 0 0 22px rgba(69, 200, 255, 0.35);
+  box-shadow: 0 0 0 100vmax rgba(2, 8, 17, 0.12), 0 0 22px rgba(56, 188, 109, 0.35);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
