@@ -1,4 +1,4 @@
-name: Deploy Sky Logic to GitHub Pages
+name: Deploy Drone Robotics to GitHub Pages
 
 on:
   push:

@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        skylogic: {
+        drone: {
           400: '#38bdf8',
           500: '#0ea5e9',
           900: '#0c1f3f',

@@ -1,4 +1,4 @@
-project_id = "sky-logic-management"
+project_id = "drone-robotics-management"
 
 [functions.invite-organization-user]
 verify_jwt = true

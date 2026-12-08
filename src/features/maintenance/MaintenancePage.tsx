@@ -665,7 +665,7 @@ function MaintenanceModal({
   return (
     <motion.div className="maintenance-modal-backdrop" role="presentation" initial={reducedMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reducedMotion ? undefined : { opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <motion.section className="maintenance-modal" role="dialog" aria-modal="true" aria-label={title} initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reducedMotion ? undefined : { opacity: 0, y: 8, scale: 0.98 }}>
-        <div className="maintenance-modal-heading"><div><span className="eyebrow">SKY LOGIC · MANTENIMIENTO</span><h2>{title}</h2></div><button className="icon-button" type="button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button></div>
+        <div className="maintenance-modal-heading"><div><span className="eyebrow">DRONE ROBOTICS · MANTENIMIENTO</span><h2>{title}</h2></div><button className="icon-button" type="button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button></div>
         {children}
       </motion.section>
     </motion.div>

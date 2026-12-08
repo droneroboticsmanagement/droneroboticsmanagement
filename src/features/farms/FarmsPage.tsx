@@ -76,7 +76,7 @@ export function FarmsPage({ userId }: { userId: string }) {
       .limit(1)
       .maybeSingle()
     if (membershipError || !membership) {
-      setError(membershipError?.message ?? 'Tu cuenta no tiene una membresía activa en Sky Logic.')
+      setError(membershipError?.message ?? 'Tu cuenta no tiene una membresía activa en Drone Robotics.')
       setLoading(false)
       return
     }

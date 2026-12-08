@@ -263,7 +263,7 @@ function SearchDialog({ userId, onNavigate }: { userId: string; onNavigate: (pag
 
   return (
     <>
-      <button className="search-box" type="button" aria-label="Buscar en Sky Logic" onClick={() => setOpen(true)}>
+      <button className="search-box" type="button" aria-label="Buscar en Drone Robotics" onClick={() => setOpen(true)}>
         <Search size={16} /><span>Buscar activos, operaciones...</span><kbd>Ctrl/⌘ K</kbd>
       </button>
       <AnimatePresence>

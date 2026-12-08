@@ -149,7 +149,7 @@ const initialStats: DashboardStats = {
 function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [authLoading, setAuthLoading] = useState(Boolean(supabase))
-  const [showInitialPageAnimation] = useState(() => window.sessionStorage.getItem('sky-logic-initial-page-animation') !== 'shown')
+  const [showInitialPageAnimation] = useState(() => window.sessionStorage.getItem('drone-robotics-initial-page-animation') !== 'shown')
   const [authError, setAuthError] = useState(getAuthErrorFromUrl)
   const [authNotice, setAuthNotice] = useState('')
   const [passwordFlow, setPasswordFlow] = useState<PasswordFlow | null>(getPasswordFlowFromUrl)
@@ -161,7 +161,7 @@ function App() {
   const transitionTimeout = useRef<number | null>(null)
 
   useEffect(() => {
-    window.sessionStorage.setItem('sky-logic-initial-page-animation', 'shown')
+    window.sessionStorage.setItem('drone-robotics-initial-page-animation', 'shown')
   }, [])
 
   function showAuthTransition(transition: 'login' | 'logout') {
@@ -270,9 +270,9 @@ function SetupScreen({ error }: { error: string }) {
   return (
     <main className="setup-shell">
       <section className="setup-card">
-        <img className="setup-logo" src={`${import.meta.env.BASE_URL}brand/logo.jpg`} alt="Logo de Sky Logic" />
+        <img className="setup-logo" src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="Drone Robotics" />
         <span className="eyebrow">PLATAFORMA DE GESTIÓN</span>
-        <h1>Conectemos Sky Logic</h1>
+        <h1>Conectemos Drone Robotics</h1>
         <p>{error} Configúralas en tu entorno local o en los secrets de GitHub.</p>
         <div className="setup-code">
           <code>VITE_SUPABASE_URL</code>
@@ -311,7 +311,7 @@ function AuthTransitionScreen({ transition }: { transition: 'login' | 'logout' }
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.65, ease: 'easeOut' }}
       />
-      <span className="auth-transition-eyebrow">SKY LOGIC · SISTEMA OPERATIVO</span>
+      <span className="auth-transition-eyebrow">DRONE ROBOTICS · SISTEMA OPERATIVO</span>
       <h1>{entering ? 'Operación autorizada' : 'Sesión finalizada'}</h1>
       <p>{entering ? 'Sincronizando tu centro de control…' : 'Cerrando los sistemas de forma segura…'}</p>
       <span className="auth-transition-progress" />
@@ -347,14 +347,14 @@ function SignInScreen({
   return (
     <motion.main className="auth-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.55 }}>
       <div className="auth-visual">
-        <img src={`${import.meta.env.BASE_URL}brand/logo.jpg`} alt="Logo de Sky Logic" />
+        <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="Drone Robotics" />
         <div className="auth-visual-orbit" />
         <div className="auth-visual-copy">
           <span className="eyebrow">CONTROL OPERATIVO EN UN SOLO LUGAR</span>
           <h1>Tu operación,<br />siempre en vuelo.</h1>
           <p>Activos, operaciones y mantenimiento con trazabilidad de principio a fin.</p>
         </div>
-        <span className="auth-visual-footer">SKY LOGIC · GESTIÓN DE ACTIVOS</span>
+        <span className="auth-visual-footer">DRONE ROBOTICS · GESTIÓN DE ACTIVOS</span>
       </div>
       <div className="auth-form-wrap">
         <div className="auth-form-box">
@@ -369,7 +369,7 @@ function SignInScreen({
             {error && <p className="form-error" role="alert">{error}</p>}
             {notice && <p className="auth-notice" role="status">{notice}</p>}
             <button className="primary-button full-button" type="submit" disabled={signingIn}>
-              {signingIn ? 'Validando acceso…' : 'Entrar a Sky Logic'}
+              {signingIn ? 'Validando acceso…' : 'Entrar a Drone Robotics'}
               <ArrowUpRight size={17} />
             </button>
             <button className="auth-link-button" type="button" onClick={onPasswordRecovery} disabled={sendingRecovery}>
@@ -421,18 +421,18 @@ function PasswordSetupScreen({
   return (
     <motion.main className="auth-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
       <div className="auth-visual">
-        <img src={`${import.meta.env.BASE_URL}brand/logo.jpg`} alt="Logo de Sky Logic" />
+        <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="Drone Robotics" />
         <div className="auth-visual-orbit" />
         <div className="auth-visual-copy">
           <span className="eyebrow">ACCESO SEGURO</span>
           <h1>Tu cuenta,<br />bajo tu control.</h1>
-          <p>Configura una contraseña personal para ingresar a Sky Logic de forma segura.</p>
+          <p>Configura una contraseña personal para ingresar a Drone Robotics de forma segura.</p>
         </div>
-        <span className="auth-visual-footer">SKY LOGIC · GESTIÓN DE ACTIVOS</span>
+        <span className="auth-visual-footer">DRONE ROBOTICS · GESTIÓN DE ACTIVOS</span>
       </div>
       <div className="auth-form-wrap">
         <div className="auth-form-box">
-          <span className="eyebrow">{flow === 'invite' ? 'INVITACIÓN A SKY LOGIC' : 'RECUPERACIÓN DE ACCESO'}</span>
+          <span className="eyebrow">{flow === 'invite' ? 'INVITACIÓN A DRONE ROBOTICS' : 'RECUPERACIÓN DE ACCESO'}</span>
           <h2>{flow === 'invite' ? 'Crea tu contraseña' : 'Establece una contraseña'}</h2>
           <p className="muted">Usa al menos 8 caracteres. La necesitarás para iniciar sesión después.</p>
           <form onSubmit={submitPassword}>
@@ -702,7 +702,7 @@ function Workspace({ session }: { session: Session }) {
 
   const pageHeading = page === 'Resumen' ? 'Resumen general' : page
   const pageDescription = page === 'Resumen'
-    ? 'Una vista clara de tus activos y la operación de Sky Logic.'
+    ? 'Una vista clara de tus activos y la operación de Drone Robotics.'
     : `Consulta y gestiona ${page.toLowerCase()} desde un espacio centralizado.`
 
   return (
@@ -712,12 +712,12 @@ function Workspace({ session }: { session: Session }) {
       </AnimatePresence>
       <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
         <div className="sidebar-brand">
-          <img src={`${import.meta.env.BASE_URL}brand/logo.jpg`} alt="Logo de Sky Logic" />
+          <img src={`${import.meta.env.BASE_URL}brand/logo.png`} alt="Drone Robotics" />
           <button className="icon-button mobile-close" aria-label="Cerrar menú" onClick={() => setMenuOpen(false)}><X size={19} /></button>
         </div>
         <div className="workspace-switcher">
           <span className="workspace-mark">S</span>
-          <span className="workspace-name"><strong>Sky Logic</strong><small>Espacio de trabajo</small></span>
+          <span className="workspace-name"><strong>Drone Robotics</strong><small>Espacio de trabajo</small></span>
           <ChevronDown size={15} />
         </div>
         <nav className="nav-groups" aria-label="Navegación principal">
@@ -757,7 +757,7 @@ function Workspace({ session }: { session: Session }) {
       <div className="main-column">
         <header className="topbar">
           <button className="icon-button mobile-menu" aria-label="Abrir menú" onClick={() => setMenuOpen(true)}><Menu size={20} /></button>
-          <div className="breadcrumbs"><span>Sky Logic</span><span className="crumb-slash">/</span><strong>{page}</strong></div>
+          <div className="breadcrumbs"><span>Drone Robotics</span><span className="crumb-slash">/</span><strong>{page}</strong></div>
           <div className="topbar-actions">
             <HeaderTools userId={session.user.id} onNavigate={setPage} />
             <button className="icon-button" title={darkMode ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'} onClick={() => setDarkMode((mode) => !mode)}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}</button>
@@ -813,7 +813,7 @@ function Workspace({ session }: { session: Session }) {
           ) : (
             <ModulePlaceholder page={page} onBack={() => setPage('Resumen')} />
           )}
-          <footer className="page-footer"><span>© 2026 Sky Logic</span><span>Sistema de gestión de activos <i /> Información centralizada</span></footer>
+          <footer className="page-footer"><span>© 2026 Drone Robotics</span><span>Sistema de gestión de activos <i /> Información centralizada</span></footer>
         </main>
       </div>
       <HelpCenter open={helpOpen} onClose={() => setHelpOpen(false)} onNavigate={(targetPage) => { setPage(targetPage); setHelpOpen(false); setMenuOpen(false) }} />
@@ -919,7 +919,7 @@ function HelpCenter({ open, onClose, onNavigate }: { open: boolean; onClose: () 
           <motion.section className="help-center-dialog" role="dialog" aria-modal="true" aria-labelledby="help-center-title" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>
             <header className="help-center-heading">
               <span className="help-center-mark"><CircleHelp size={20} /></span>
-              <div><h2 id="help-center-title">Centro de ayuda</h2><p>Guía rápida para usar Sky Logic</p></div>
+              <div><h2 id="help-center-title">Centro de ayuda</h2><p>Guía rápida para usar Drone Robotics</p></div>
               <button className="icon-button" type="button" aria-label="Cerrar centro de ayuda" onClick={onClose}><X size={18} /></button>
             </header>
             <div className="help-center-content">
@@ -1078,9 +1078,9 @@ function ModulePlaceholder({ page, onBack }: { page: string; onBack: () => void 
   return (
     <motion.section className="module-placeholder" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
       <div className="placeholder-icon"><Icon size={23} /></div>
-      <span className="eyebrow">MÓDULO SKY LOGIC</span>
+      <span className="eyebrow">MÓDULO DRONE ROBOTICS</span>
       <h2>{page}</h2>
-      <p>Esta sección se conectará con los datos centralizados de Sky Logic en la siguiente entrega.</p>
+      <p>Esta sección se conectará con los datos centralizados de Drone Robotics en la siguiente entrega.</p>
       <button className="primary-button" onClick={onBack}>Volver al resumen <ArrowDownLeft size={16} /></button>
     </motion.section>
   )

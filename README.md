@@ -1,4 +1,4 @@
-# Sky Logic
+# Drone Robotics
 
 Plataforma privada de gestion empresarial para activos, operaciones, inventario y
 mantenimiento de operaciones de fumigacion agricola con drones.
@@ -38,7 +38,7 @@ habilitar el acceso seguro.
   desarrollo.
 - Sigue [las instrucciones de configuración](docs/setup.md) antes de usar la nueva
   migración en Supabase.
-- La conexión real aún no se ha probado contra el proyecto Supabase de Sky Logic.
+- La conexión real debe configurarse con el proyecto Supabase de Drone Robotics.
 
 ## Documentacion
 
@@ -64,14 +64,15 @@ habilitar el acceso seguro.
 
 ```powershell
 npm install
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev
 ```
 
-Configura las variables publicas de Supabase sin agregar credenciales privilegiadas.
+Completa `.env` con `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. No sobrescribas
+un `.env` que ya tenga los valores del proyecto. No agregues credenciales privilegiadas.
 
 Para este repositorio, GitHub Pages publicará en
-`https://skylogicmanagement.github.io/skylogicmanagement/`.
+`https://droneroboticsmanagement.github.io/droneroboticsmanagement/`.
 
 ## Validacion
 

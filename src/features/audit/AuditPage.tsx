@@ -120,7 +120,7 @@ export function AuditPage({ userId }: { userId: string }) {
       return
     }
     if (!membership) {
-      setError('Tu cuenta no tiene una membresía activa en Sky Logic.')
+      setError('Tu cuenta no tiene una membresía activa en Drone Robotics.')
       setLoading(false)
       return
     }

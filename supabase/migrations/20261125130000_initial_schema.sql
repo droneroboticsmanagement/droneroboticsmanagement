@@ -1474,7 +1474,7 @@ revoke all on function public.return_operation_asset(uuid, uuid, text, uuid, uui
 grant execute on function public.return_operation_asset(uuid, uuid, text, uuid, uuid, uuid, text, numeric, numeric, timestamptz) to authenticated;
 
 insert into public.organizations (id, name)
-values ('c148841e-76e7-4ee2-b514-1ca7ce9836ad', 'Sky Logic')
+values ('c148841e-76e7-4ee2-b514-1ca7ce9836ad', 'Drone Robotics')
 on conflict (id) do nothing;
 
 insert into public.roles (org_id, code, name) values

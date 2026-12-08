@@ -119,7 +119,7 @@ export function AssetsPage({ userId }: { userId: string }) {
       return
     }
     if (!membership) {
-      setLoadError('Tu cuenta no tiene una membresía activa en Sky Logic.')
+      setLoadError('Tu cuenta no tiene una membresía activa en Drone Robotics.')
       setLoading(false)
       return
     }

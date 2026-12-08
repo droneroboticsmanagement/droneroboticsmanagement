@@ -120,7 +120,7 @@ export function OperationsPage({ userId }: { userId: string }) {
       return
     }
     if (!membership) {
-      setError('Tu cuenta no tiene una membresía activa en Sky Logic.')
+      setError('Tu cuenta no tiene una membresía activa en Drone Robotics.')
       setLoading(false)
       return
     }
@@ -775,7 +775,7 @@ function Modal({ title, children, onClose }: { title: string; children: React.Re
   return (
     <motion.div className="operation-modal-backdrop" role="presentation" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduceMotion ? undefined : { opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose() }}>
       <motion.section className="operation-modal" role="dialog" aria-modal="true" aria-label={title} initial={reduceMotion ? false : { opacity: 0, y: 14, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reduceMotion ? undefined : { opacity: 0, y: 10, scale: 0.98 }}>
-        <div className="operation-modal-heading"><div><span className="eyebrow">SKY LOGIC · OPERACIONES</span><h2>{title}</h2></div><button className="icon-button" type="button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button></div>
+        <div className="operation-modal-heading"><div><span className="eyebrow">DRONE ROBOTICS · OPERACIONES</span><h2>{title}</h2></div><button className="icon-button" type="button" aria-label="Cerrar" onClick={onClose}><X size={18} /></button></div>
         {children}
       </motion.section>
     </motion.div>

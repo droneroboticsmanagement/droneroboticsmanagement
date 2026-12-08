@@ -30,7 +30,7 @@ export function SerialNumberInput({
 
     async function startCamera() {
       if (!navigator.mediaDevices?.getUserMedia) {
-        setScannerError('No se puede acceder a la cámara. Abre Sky Logic mediante HTTPS y revisa los permisos.')
+        setScannerError('No se puede acceder a la cámara. Abre Drone Robotics mediante HTTPS y revisa los permisos.')
         return
       }
 

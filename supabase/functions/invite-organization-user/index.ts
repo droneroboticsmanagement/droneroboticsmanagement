@@ -77,8 +77,8 @@ Deno.serve(async (request) => {
   if (!role) return respond(400, { error: 'Selected role does not belong to this organization' })
 
   const inviteRedirectUrl = new URL(
-    '/skylogicmanagement/',
-    Deno.env.get('APP_ORIGIN') ?? 'https://skylogicmanagement.github.io',
+    '/droneroboticsmanagement/',
+    Deno.env.get('APP_ORIGIN') ?? 'https://droneroboticsmanagement.github.io',
   )
   inviteRedirectUrl.searchParams.set('flow', 'invite')
 

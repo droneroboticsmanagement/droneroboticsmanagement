@@ -7,68 +7,48 @@
 - Una cuenta de GitHub
 - Un proyecto Supabase
 
-## Crear y preparar Supabase
+## Conectar el proyecto Supabase
 
-1. Crea un proyecto Supabase; no actives un plan pago sin autorización.
-2. Deshabilita el registro público en Authentication.
-3. Abre SQL Editor en el proyecto y ejecuta las migraciones que aún falten, en este orden:
-   - `supabase/migrations/20261125130000_initial_schema.sql`
-   - `supabase/migrations/20261125134500_maintenance_workflows.sql`
-   - `supabase/migrations/20261125143000_inventory_workflows.sql`
-   - `supabase/migrations/20261125150000_asset_profile_editing.sql`
-   - `supabase/migrations/20261125153000_maintenance_inventory_integration.sql`
-   - `supabase/migrations/20261125154500_maintenance_alerts.sql`
-   - `supabase/migrations/20261125160000_asset_assignment_workflows.sql`
-   - `supabase/migrations/20261125161000_pilot_management.sql`
-   - `supabase/migrations/20261125162000_inventory_minimum_stock.sql`
-   - `supabase/migrations/20261125163000_private_document_attachments.sql`
-   - `supabase/migrations/20261125164000_reporting_access.sql`
-   - `supabase/migrations/20261125165000_maintenance_reporting_access.sql`
-   - `supabase/migrations/20261125170000_user_management.sql`
-   - `supabase/migrations/20261127130000_farm_flight_and_pilot_workflows.sql`
-   La migración de alertas usa `create or replace` y se puede volver a ejecutar para
-   actualizar la función si se corrige. Si ya la ejecutaste y las alertas muestran un
-   error de columna ambigua, vuelve a ejecutar únicamente
-   `20261125154500_maintenance_alerts.sql`. No vuelvas a ejecutar otras migraciones que
-   ya se aplicaron correctamente. La integración de repuestos requiere las migraciones
-   de mantenimiento e inventario; si alguna falta, aplícala antes de la integración.
-   La migración de edición de fichas puede conservarse en su orden, pero no se debe
-   repetir si ya fue aplicada. La migración de asignaciones manuales crea flujos
-   transaccionales para asignar responsables y asociar componentes a drones, conserva
-   el historial al liberar y sincroniza los responsables que ya estén en las fichas.
-   Si las migraciones anteriores ya se aplicaron, ejecuta únicamente
-   `20261125160000_asset_assignment_workflows.sql`; no la ejecutes más de una vez.
-   Si ya aplicaste la migración de asignaciones, aplica únicamente
-   `20261125161000_pilot_management.sql`. Si aún no la aplicaste, ejecuta primero
-   `20261125160000_asset_assignment_workflows.sql` y después la migración de pilotos,
-   cada una una sola vez. La nueva migración crea el catálogo privado de pilotos y
-   registra un piloto por cada dron de la operación; no crea cuentas de Supabase Auth.
-   Si ya aplicaste las migraciones anteriores, ejecuta únicamente
-   `20261125162000_inventory_minimum_stock.sql`, una sola vez. Agrega el mínimo
-   configurable por artículo y habilita su edición sin permitir cambiar existencias fuera
-   de los movimientos registrados.
-   Si ya aplicaste las anteriores, ejecuta únicamente
-   `20261125163000_private_document_attachments.sql`, una sola vez. Habilita archivos
-   privados para activos, intervenciones e inventario, y limita la lectura a los permisos
-   del módulo asociado.
-   Si ya ejecutaste las anteriores, aplica únicamente
-   `20261125164000_reporting_access.sql`, una sola vez. Permite que el permiso
-   `reports.read` consulte los datos necesarios para los informes sin otorgar permisos
-   para crear o modificar registros.
-   Si ya ejecutaste las anteriores, aplica únicamente
-   `20261125165000_maintenance_reporting_access.sql`, una sola vez. Habilita la consulta
-   de intervenciones y tipos de mantenimiento al permiso `reports.read`.
-   Si las migraciones anteriores ya están aplicadas, ejecuta únicamente
-   `20261125170000_user_management.sql`, una sola vez. Crea contactos de usuario visibles
-   únicamente a administradores, protege la última cuenta con `users.manage` y agrega las
-   funciones transaccionales para vincular miembros y cambiar roles o estado.
-   Si ya aplicaste las migraciones previas, ejecuta únicamente
-   `20261127130000_farm_flight_and_pilot_workflows.sql` desde SQL Editor, una sola vez.
-   Esta migración permite registrar horas por operación conservando las lecturas históricas
-   del horómetro y evita asignar un piloto que ya esté en una operación abierta.
-4. Invita a la primera cuenta desde Authentication. No habilites el registro público.
-5. Obtén el UUID de esa cuenta en Authentication y ejecuta, reemplazando el texto
-   marcador:
+En **Connect** o **Project Settings → API** copia la Project URL y la clave **Publishable**. Connect entrega los datos para conectar clientes; no publica el sitio web. Esta aplicación está hecha con React y Vite, por eso las variables tienen que llamarse `VITE_...`, aunque la pantalla de Supabase sugiera `NEXT_PUBLIC_...` para proyectos Next.js:
+
+| Variable usada por esta app | Valor de Supabase |
+|---|---|
+| `VITE_SUPABASE_URL` | Project URL |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Publishable key |
+
+La clave Publishable se usa en el navegador y no es la `service_role`. No uses ni publiques la `service_role`.
+
+## Aplicar las migraciones en SQL Editor
+
+Antes de iniciar, confirma que estás en el proyecto nuevo de Drone Robotics. Deshabilita el registro público en **Authentication → Sign In / Providers → Email**. Luego abre **SQL Editor → New query**, abre el archivo indicado en el repositorio, copia todo su contenido, pégalo en el editor y presiona **Run**. Hazlo con **un solo archivo por consulta** y espera a que termine sin error antes de continuar con el siguiente.
+
+Como el proyecto está vacío, ejecuta estos 17 archivos **en este orden** y solo una vez:
+
+1. `supabase/migrations/20261125130000_initial_schema.sql`
+2. `supabase/migrations/20261125134500_maintenance_workflows.sql`
+3. `supabase/migrations/20261125143000_inventory_workflows.sql`
+4. `supabase/migrations/20261125150000_asset_profile_editing.sql`
+5. `supabase/migrations/20261125153000_maintenance_inventory_integration.sql`
+6. `supabase/migrations/20261125154500_maintenance_alerts.sql`
+7. `supabase/migrations/20261125160000_asset_assignment_workflows.sql`
+8. `supabase/migrations/20261125161000_pilot_management.sql`
+9. `supabase/migrations/20261125162000_inventory_minimum_stock.sql`
+10. `supabase/migrations/20261125163000_private_document_attachments.sql`
+11. `supabase/migrations/20261125164000_reporting_access.sql`
+12. `supabase/migrations/20261125165000_maintenance_reporting_access.sql`
+13. `supabase/migrations/20261125170000_user_management.sql`
+14. `supabase/migrations/20261127130000_farm_flight_and_pilot_workflows.sql`
+15. `supabase/migrations/20261127140000_allow_completed_operation_edits.sql`
+16. `supabase/migrations/20261127150000_delete_operations.sql`
+17. `supabase/migrations/20261130130000_viewer_role.sql`
+
+Si una consulta falla, detente y conserva el mensaje de error; no sigas con las siguientes ni vuelvas a ejecutar a ciegas las anteriores. Si alguna ya se aplicó, no la repitas: el SQL Editor no registra automáticamente el historial de migraciones de la CLI.
+
+## Crear la cuenta administradora inicial
+
+Después de aplicar todas las migraciones, ve a **Authentication → Users → Add user → Send an invite** e invita tu correo. No habilites el registro público. En **Authentication → URL Configuration**, configura el **Site URL** y las **Redirect URLs** como se indica más abajo antes de probar el enlace del correo.
+
+Luego copia el UUID de tu usuario desde **Authentication → Users** y ejecuta esta consulta, reemplazando el marcador:
 
 ```sql
 insert into public.memberships (org_id, user_id, role_id)
@@ -82,32 +62,31 @@ where r.org_id = 'c148841e-76e7-4ee2-b514-1ca7ce9836ad'::uuid
 on conflict (org_id, user_id) do nothing;
 ```
 
-La primera cuenta queda como administradora técnica. Después de aplicar la migración de
-gestión de usuarios, esta cuenta puede invitar y administrar miembros desde Configuración.
-Para que las invitaciones funcionen, publica la función segura de Supabase una sola vez:
+La cuenta queda como administradora técnica. Para que las invitaciones posteriores desde
+la aplicación funcionen, despliega la función de Supabase una sola vez. En los comandos,
+usa el Project Ref de la URL del proyecto Supabase. Esto es independiente de ejecutar SQL Editor:
 
 ```powershell
 npx supabase login
 npx supabase link --project-ref TU_PROJECT_REF
-npx supabase secrets set APP_ORIGIN=https://skylogicmanagement.github.io
+npx supabase secrets set APP_ORIGIN=https://droneroboticsmanagement.github.io
 npx supabase functions deploy invite-organization-user
 ```
 
 GitHub Pages no despliega funciones de Supabase. Si cambias el código de la función o
 aparece “Failed to send a request to the Edge Function”, vuelve a ejecutar el comando de
 despliegue desde la raíz del proyecto. Verifica que `APP_ORIGIN` coincida exactamente
-con `https://skylogicmanagement.github.io` (sin la ruta `/skylogicmanagement/`) y que la
-función aparezca activa en Supabase > Edge Functions.
+con `https://droneroboticsmanagement.github.io` (sin la ruta `/droneroboticsmanagement/`) y que la función aparezca activa en Supabase → Edge Functions.
 
 La función usa las variables administradas `SUPABASE_URL`, `SUPABASE_ANON_KEY` y
 `SUPABASE_SERVICE_ROLE_KEY` del entorno Supabase. Nunca copies la clave `service_role` a
 la aplicación, GitHub Pages o el repositorio. La cuenta invitada recibirá el correo de
 Supabase Auth; configura SMTP de producción si no quieres depender del servicio de correo
-limitado de prueba. En Authentication > URL Configuration, configura como **Site URL**
-`https://skylogicmanagement.github.io/skylogicmanagement/` y agrega
-`https://skylogicmanagement.github.io/skylogicmanagement/**` a **Redirect URLs**. Puedes
-conservar las direcciones localhost en Redirect URLs para desarrollo, pero no como Site
-URL. La invitación abre la app para que la persona cree su contraseña; desde el inicio
+limitado de prueba. En **Authentication → URL Configuration**, configura como **Site URL**
+`https://droneroboticsmanagement.github.io/droneroboticsmanagement/` y agrega
+`https://droneroboticsmanagement.github.io/droneroboticsmanagement/**` a **Redirect URLs**.
+Puedes agregar `http://localhost:5173/**` a Redirect URLs para desarrollo, pero conserva
+la URL de producción como Site URL. La invitación abre la app para que la persona cree su contraseña; desde el inicio
 de sesión también puede solicitar por correo un enlace para crear o recuperar la
 contraseña. Los enlaces vencidos o ya usados no se pueden reutilizar. Los usuarios
 existentes también pueden agregarse a la organización desde la misma pantalla. Cada
@@ -117,7 +96,7 @@ una salida o devolución.
 La creación de perfiles operativos no crea cuentas de autenticación ni otorga permisos:
 las cuentas se invitan desde Supabase Auth y el rol se asigna en `memberships`.
 
-La migración crea el tenant Sky Logic, los roles y permisos iniciales, tipos de activo,
+La migración crea el tenant Drone Robotics, los roles y permisos iniciales, tipos de activo,
 ubicaciones genéricas, Sky One y Sky Two, dos controles y seis baterías. No asigna
 números de serie, valores, fechas, proveedores ni ubicación actual a los activos; el
 estado inicial queda como **no verificado**.
@@ -150,13 +129,15 @@ un CSV; también resume mantenimientos por fecha, estado, costo, activo y técni
 
 ```powershell
 npm install
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 npm run dev
 ```
 
-Completa `.env` con la URL del proyecto y la clave **Publishable** que muestra Supabase.
-Supabase la considera una clave pública para clientes web; la protección de los datos
-depende de RLS y los permisos de la base, no de ocultar esta clave.
+Si aún no existe `.env`, copia `.env.example` y completa `VITE_SUPABASE_URL` con la
+Project URL y `VITE_SUPABASE_PUBLISHABLE_KEY` con la Publishable key. No vuelvas a copiar
+el archivo de ejemplo encima de un `.env` que ya configuraste. Estas son variables de
+Vite: los nombres `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+no los lee esta aplicación. `.env` está excluido de Git.
 
 No agregues el valor `service_role` a ningún archivo del frontend ni a las variables
 VITE de GitHub Actions.
@@ -173,12 +154,14 @@ ficticios.
 
 ## GitHub Pages
 
-La configuración usa el subdirectorio `/skylogicmanagement/`. Si el repositorio cambia
+La configuración usa el subdirectorio `/droneroboticsmanagement/`. Si el repositorio cambia
 de nombre, también debe actualizarse `base` en `vite.config.ts`.
 
 La navegación usa HashRouter para evitar depender de rewrites en GitHub Pages.
 
-Configura estos secrets en GitHub:
+Para que GitHub Actions construya la aplicación publicada, abre el repositorio en GitHub
+y ve a **Settings → Secrets and variables → Actions → New repository secret**. Crea estos
+dos secrets usando los valores que muestra Connect:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
@@ -188,11 +171,14 @@ en esta aplicación.
 
 ### Despliegue
 
-1. Publica el proyecto en GitHub.
-2. Configura GitHub Pages con Source: GitHub Actions.
-3. Agrega los dos secrets anteriores.
-4. Publica cambios en la rama `main`.
-5. El workflow construirá y desplegará automáticamente.
+1. En GitHub, configura **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Agrega los dos secrets anteriores.
+3. Publica los cambios en la rama `main`.
+4. El workflow construirá y desplegará el frontend en `https://droneroboticsmanagement.github.io/droneroboticsmanagement/`.
+
+Supabase almacena la base de datos, autenticación, archivos y la función de invitaciones;
+GitHub Pages aloja esta aplicación web. La sección **Connect** de Supabase entrega
+credenciales de conexión, pero no publica el frontend.
 
 ## Respaldo y costos
 

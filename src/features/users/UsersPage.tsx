@@ -66,7 +66,7 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
       return
     }
     if (!membership) {
-      setError('Tu cuenta no tiene una membresía activa en Sky Logic.')
+      setError('Tu cuenta no tiene una membresía activa en Drone Robotics.')
       setCanManage(false)
       setMembers([])
       setRoles([])
@@ -198,7 +198,7 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
     })
     if (inviteError) {
       if (inviteError instanceof FunctionsFetchError) {
-        setError('No se pudo conectar con la función de invitación. Verifica que invite-organization-user esté desplegada y que APP_ORIGIN sea https://skylogicmanagement.github.io.')
+        setError('No se pudo conectar con la función de invitación. Verifica que invite-organization-user esté desplegada y que APP_ORIGIN sea https://droneroboticsmanagement.github.io.')
       } else if (inviteError instanceof FunctionsHttpError) {
         const responseBody = await inviteError.context.text()
         let functionMessage = responseBody || `${inviteError.message} (HTTP ${inviteError.context.status})`
@@ -332,7 +332,7 @@ export function UsersPage({ userId, inviteRequestId = 0 }: { userId: string; inv
             {loading ? (
               <div className="users-empty"><span className="asset-loading-mark" /><strong>Cargando cuentas…</strong></div>
             ) : !members.length ? (
-              <div className="users-empty"><Users size={24} /><strong>Aún no hay miembros</strong><span>Invita al equipo para asignarles un rol dentro de Sky Logic.</span></div>
+              <div className="users-empty"><Users size={24} /><strong>Aún no hay miembros</strong><span>Invita al equipo para asignarles un rol dentro de Drone Robotics.</span></div>
             ) : !filteredMembers.length ? (
               <div className="users-empty"><strong>No hay coincidencias</strong><span>Prueba con otro nombre, correo o rol.</span></div>
             ) : (

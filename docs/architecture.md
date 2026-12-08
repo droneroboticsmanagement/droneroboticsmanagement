@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Sky Logic sera una SPA privada publicada en GitHub Pages. React usa Supabase como backend
+Drone Robotics sera una SPA privada publicada en GitHub Pages. React usa Supabase como backend
 administrado para autenticacion, PostgreSQL, almacenamiento privado y actualizaciones en
 tiempo real.
 
@@ -72,7 +72,7 @@ flowchart LR
 ## Estructura actual
 
 ```text
-skylogicmanagement/
+droneroboticsmanagement/
   README.md
   docs/
     architecture.md
@@ -82,7 +82,7 @@ skylogicmanagement/
     setup.md
   public/
     brand/
-      logo.jpg
+      logo.png
   src/
     components/
       FlightChart.tsx
