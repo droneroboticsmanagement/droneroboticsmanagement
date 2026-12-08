@@ -22,7 +22,7 @@ La clave Publishable se usa en el navegador y no es la `service_role`. No uses n
 
 Antes de iniciar, confirma que estás en el proyecto nuevo de Drone Robotics. Deshabilita el registro público en **Authentication → Sign In / Providers → Email**. Luego abre **SQL Editor → New query**, abre el archivo indicado en el repositorio, copia todo su contenido, pégalo en el editor y presiona **Run**. Hazlo con **un solo archivo por consulta** y espera a que termine sin error antes de continuar con el siguiente.
 
-Como el proyecto está vacío, ejecuta estos 17 archivos **en este orden** y solo una vez:
+Como el proyecto está vacío, ejecuta estos 18 archivos **en este orden** y solo una vez:
 
 1. `supabase/migrations/20261125130000_initial_schema.sql`
 2. `supabase/migrations/20261125134500_maintenance_workflows.sql`
@@ -41,8 +41,17 @@ Como el proyecto está vacío, ejecuta estos 17 archivos **en este orden** y sol
 15. `supabase/migrations/20261127140000_allow_completed_operation_edits.sql`
 16. `supabase/migrations/20261127150000_delete_operations.sql`
 17. `supabase/migrations/20261130130000_viewer_role.sql`
+18. `supabase/migrations/20261207120000_asset_deletion_workflow.sql`
 
 Si una consulta falla, detente y conserva el mensaje de error; no sigas con las siguientes ni vuelvas a ejecutar a ciegas las anteriores. Si alguna ya se aplicó, no la repitas: el SQL Editor no registra automáticamente el historial de migraciones de la CLI.
+
+La migración 18 habilita la eliminación definitiva de activos desde la pantalla Activos.
+La acción también elimina su historial asociado; las operaciones que incluyan otros
+activos se conservan sin el activo eliminado. Los movimientos de inventario se conservan
+para no alterar existencias, pero se desvinculan del activo. El historial de auditoría es
+inmutable y conserva los eventos registrados.
+Si ya aplicaste las migraciones anteriores, ejecuta únicamente este archivo nuevo en SQL
+Editor; no vuelvas a ejecutar las migraciones previas.
 
 ## Crear la cuenta administradora inicial
 

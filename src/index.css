@@ -2544,6 +2544,93 @@ button {
   color: #55d58a;
 }
 
+.asset-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.asset-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 31px;
+  padding: 0 9px;
+  border: 1px solid rgba(220, 75, 75, 0.3);
+  border-radius: 7px;
+  background: rgba(220, 75, 75, 0.08);
+  color: #e27b7b;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+}
+
+.asset-delete-button:hover {
+  border-color: #d84b4b;
+  background: rgba(220, 75, 75, 0.14);
+  color: #ff9a9a;
+}
+
+.asset-delete-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 14px;
+  padding: 11px;
+  border: 1px solid rgba(220, 75, 75, 0.28);
+  border-radius: 8px;
+  background: rgba(220, 75, 75, 0.08);
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.asset-delete-warning svg {
+  flex: 0 0 auto;
+  color: #e27b7b;
+}
+
+.asset-delete-code {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.asset-delete-code input {
+  min-height: 38px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: 0;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 11px;
+}
+
+.asset-delete-code input:focus {
+  border-color: #d84b4b;
+  box-shadow: 0 0 0 3px rgba(220, 75, 75, 0.12);
+}
+
+.asset-delete-confirm {
+  border: 1px solid #b93737;
+  background: #b93737;
+  color: #fff;
+}
+
+.asset-delete-confirm:hover:not(:disabled) {
+  background: #a72d2d;
+}
+
+.asset-delete-confirm:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .asset-mobile-actions {
   display: flex;
   align-items: center;
@@ -3033,6 +3120,7 @@ button {
   .asset-mobile-actions { flex-wrap: wrap; }
   .asset-mobile-actions > .asset-history-button,
   .asset-mobile-actions > .asset-edit-button,
+  .asset-mobile-actions > .asset-delete-button,
   .asset-mobile-actions > .asset-assignment-button { flex: 1; }
   .asset-current-assignments article { grid-template-columns: minmax(0, 1fr) auto; }
   .asset-assignment-kind { grid-column: 1 / -1; }

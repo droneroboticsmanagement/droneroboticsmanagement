@@ -541,6 +541,13 @@ export interface Database {
         }
         Returns: string[]
       }
+      delete_asset_with_history: {
+        Args: {
+          p_org_id: string
+          p_asset_id: string
+        }
+        Returns: string[]
+      }
       start_maintenance: {
         Args: {
           p_org_id: string

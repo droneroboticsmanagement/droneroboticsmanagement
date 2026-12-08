@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AlertTriangle, Box, CalendarDays, FileClock, Link2, Pencil, Plus, RefreshCw, Search, X } from 'lucide-react'
+import { AlertTriangle, Box, CalendarDays, FileClock, Link2, Pencil, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { supabase } from '../../lib/supabase'
 import { AssetHistoryModal } from './AssetHistoryModal'
@@ -99,6 +99,8 @@ export function AssetsPage({ userId }: { userId: string }) {
   const [editingAsset, setEditingAsset] = useState<AssetRow | null>(null)
   const [historyAsset, setHistoryAsset] = useState<AssetRow | null>(null)
   const [assigningAsset, setAssigningAsset] = useState<AssetRow | null>(null)
+  const [deletingAsset, setDeletingAsset] = useState<AssetRow | null>(null)
+  const [deleteConfirmation, setDeleteConfirmation] = useState('')
   const [saving, setSaving] = useState(false)
   const [draft, setDraft] = useState(emptyDraft)
 
@@ -417,6 +419,37 @@ export function AssetsPage({ userId }: { userId: string }) {
     setNotice('Estado actualizado. El cambio quedó registrado en el historial.')
   }
 
+  async function deleteAsset() {
+    if (!supabase || !orgId || !deletingAsset) return
+    const assetToDelete = deletingAsset
+    setSaving(true)
+    setLoadError('')
+    setNotice('')
+    const { data: storagePaths, error } = await supabase.rpc('delete_asset_with_history', {
+      p_org_id: orgId,
+      p_asset_id: assetToDelete.id,
+    })
+    if (error) {
+      setLoadError(error.message)
+      setSaving(false)
+      return
+    }
+
+    setDeletingAsset(null)
+    setDeleteConfirmation('')
+    let storageError = ''
+    if (storagePaths?.length) {
+      const { error: removeError } = await supabase.storage.from('sky-logic-private').remove(storagePaths)
+      if (removeError) storageError = removeError.message
+    }
+    await loadData()
+    setNotice(`Activo ${assetToDelete.internal_code} eliminado.`)
+    if (storageError) {
+      setLoadError(`El activo se eliminó, pero no se pudieron eliminar algunos archivos adjuntos: ${storageError}`)
+    }
+    setSaving(false)
+  }
+
   return (
     <motion.section className="assets-page" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
       <div className="assets-toolbar">
@@ -538,6 +571,90 @@ export function AssetsPage({ userId }: { userId: string }) {
       </AnimatePresence>
 
       <AnimatePresence>
+        {deletingAsset && (
+          <div
+            className="asset-modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.target === event.currentTarget && !saving) {
+                setDeletingAsset(null)
+                setDeleteConfirmation('')
+              }
+            }}
+          >
+            <motion.section
+              className="asset-form-card"
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="asset-delete-title"
+              initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.98 }}
+            >
+              <div className="asset-form-heading">
+                <div>
+                  <span className="eyebrow">ELIMINACIÓN DEFINITIVA</span>
+                  <h2 id="asset-delete-title">Eliminar {deletingAsset.name}</h2>
+                </div>
+                <button
+                  className="icon-button"
+                  type="button"
+                  aria-label="Cerrar confirmación"
+                  onClick={() => {
+                    setDeletingAsset(null)
+                    setDeleteConfirmation('')
+                  }}
+                  disabled={saving}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="asset-delete-warning">
+                <AlertTriangle size={17} />
+                <span>
+                  Se borrarán el activo y su historial de vuelos, asignaciones y mantenimientos.
+                  Si una operación contiene otros activos, estos se conservarán. Los movimientos
+                  de inventario se mantienen para proteger las existencias, pero se desvinculan
+                  de este activo. El registro de auditoría es inmutable y conservará los eventos.
+                </span>
+              </div>
+              <label className="asset-delete-code">
+                Escribe <strong>{deletingAsset.internal_code}</strong> para confirmar
+                <input
+                  autoComplete="off"
+                  value={deleteConfirmation}
+                  onChange={(event) => setDeleteConfirmation(event.target.value)}
+                  disabled={saving}
+                />
+              </label>
+              <div className="asset-form-actions">
+                <button
+                  className="secondary-button"
+                  type="button"
+                  onClick={() => {
+                    setDeletingAsset(null)
+                    setDeleteConfirmation('')
+                  }}
+                  disabled={saving}
+                >
+                  Cancelar
+                </button>
+                <button
+                  className="primary-button asset-delete-confirm"
+                  type="button"
+                  onClick={() => void deleteAsset()}
+                  disabled={saving || deleteConfirmation !== deletingAsset.internal_code}
+                >
+                  <Trash2 size={15} />
+                  {saving ? 'Eliminando…' : 'Eliminar definitivamente'}
+                </button>
+              </div>
+            </motion.section>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {historyAsset && (
           <AssetHistoryModal
             asset={historyAsset}
@@ -573,7 +690,7 @@ export function AssetsPage({ userId }: { userId: string }) {
         ) : filteredAssets.length ? (
           <div className="assets-table-wrap">
             <table className="assets-table">
-              <thead><tr><th>Activo</th><th>Tipo</th><th>Marca / modelo</th><th>Número de serie</th><th>Ubicación</th><th>Dato técnico</th><th>Estado</th><th>Asignación</th>{canManageAssignments && <th>Gestionar</th>}<th>Hoja de vida</th>{canManage && <th>Ficha</th>}</tr></thead>
+              <thead><tr><th>Activo</th><th>Tipo</th><th>Marca / modelo</th><th>Número de serie</th><th>Ubicación</th><th>Dato técnico</th><th>Estado</th><th>Asignación</th>{canManageAssignments && <th>Gestionar</th>}<th>Hoja de vida</th>{canManage && <th>Acciones</th>}</tr></thead>
               <tbody>
                 {filteredAssets.map((asset) => (
                   <tr key={asset.id}>
@@ -600,7 +717,7 @@ export function AssetsPage({ userId }: { userId: string }) {
                     <td>{assignmentSummary(asset)}</td>
                     {canManageAssignments && <td><button className="asset-assignment-button" type="button" onClick={() => setAssigningAsset(asset)}><Link2 size={14} /> Asignar</button></td>}
                     <td><button className="asset-history-button" type="button" onClick={() => setHistoryAsset(asset)}><FileClock size={14} /> Ver historial</button></td>
-                    {canManage && <td><button className="asset-edit-button" type="button" onClick={() => openEditForm(asset)} aria-label={`Editar ficha de ${asset.name}`}><Pencil size={14} /> Editar</button></td>}
+                    {canManage && <td><div className="asset-row-actions"><button className="asset-edit-button" type="button" onClick={() => openEditForm(asset)} aria-label={`Editar ficha de ${asset.name}`}><Pencil size={14} /> Editar</button><button className="asset-delete-button" type="button" onClick={() => { setDeleteConfirmation(''); setDeletingAsset(asset) }} aria-label={`Eliminar activo ${asset.name}`}><Trash2 size={14} /> Eliminar</button></div></td>}
                   </tr>
                 ))}
               </tbody>
@@ -624,6 +741,7 @@ export function AssetsPage({ userId }: { userId: string }) {
                         {statuses.filter((status) => ['in_transit', 'in_operation'].includes(status.code)).map((status) => <option value={status.code} key={status.code} disabled>{status.name} · gestionado por operación</option>)}
                       </select>
                       <button className="asset-edit-button" type="button" onClick={() => openEditForm(asset)}><Pencil size={14} /> Editar ficha</button>
+                      <button className="asset-delete-button" type="button" onClick={() => { setDeleteConfirmation(''); setDeletingAsset(asset) }}><Trash2 size={14} /> Eliminar activo</button>
                       {canManageAssignments && <button className="asset-assignment-button" type="button" onClick={() => setAssigningAsset(asset)}><Link2 size={14} /> Asignar</button>}
                       <button className="asset-history-button" type="button" onClick={() => setHistoryAsset(asset)}><FileClock size={14} /> Hoja de vida</button>
                     </div>
